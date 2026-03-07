@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Muhammad Alvito</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">PORTFOLIO</a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Beranda</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+                <li>
+                    <button class="theme-btn" id="theme-toggle">
+                        <span class="sun">🌙 Dark</span>
+                        <span class="moon">☀️ Light</span>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="container">
+                    <h1 class="fade-up">Halo, Saya <span class="highlight">MUHAMMAD ALVITO</span></h1>
+                    <p class="subtitle fade-up delay-1">Siswa SMKN 1 Batam - Jurusan Mekatronika</p>
+                    <a href="#about" class="btn-primary fade-up delay-2">Eksplorasi</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-section">
+            <div class="container">
+                <h2 class="section-title fade-up">Tentang Saya</h2>
+                <div class="about-grid">
+                    <div class="about-image fade-slide-left">
+                        <div class="image-wrapper">
+                            <img src="gambar/IMG_20250123_172240.jpeg" alt="Alvito" onerror="this.src='https://via.placeholder.com/400x500?text=Alvito'">
+                        </div>
+                    </div>
+                    <div class="about-text fade-slide-right">
+                        <p class="about-description">"Saya adalah seorang siswa jurusan <strong>Mekatronika</strong> yang memiliki antusiasme tinggi terhadap teknologi <strong>robotika dan otomasi industri</strong>. Fokus utama saya terletak pada integrasi antara pengembangan perangkat keras (hardware) dan pemrograman sistem tertanam (embedded systems). Selama masa studi, saya telah aktif mengeksplorasi berbagai platform mikrokontroler seperti <strong>ESP32</strong> dan <strong>Raspberry Pi</strong> untuk menciptakan solusi pemantauan lingkungan dan sistem navigasi robotika yang efisien. Saya berkomitmen untuk terus mengasah kemampuan dalam merancang sistem cerdas yang mampu menjawab tantangan otomasi di masa depan."
+                            <div class="skill-label">Python <span>60%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="60"></div></div>
+                            <div class="skill-label">C++ <span>80%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+                            <div class="skill-label">HTML/CSS <span>50%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="50"></div></div>
+                            <div class="skill-label">Java Script <span>40%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="40"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section">
+            <div class="container">
+                <h2 class="section-title fade-up">Hubungi Saya</h2>
+                <form id="contact-form" class="contact-form fade-up">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <input type="email" placeholder="Alamat Email" required>
+                    <textarea placeholder="Pesan Anda..." rows="5" required></textarea>
+                    <button type="submit" class="btn-primary">Kirim Pesan</button>
+                </form>
+                <div class="social-links">
+                  <a href="mailto:muhammadalvito769@gmail.com" class="social-icon fade-up delay-1"></a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <button id="back-to-top" class="back-to-top">↑</button>
+
+    <footer>
+        <p>© 2025 Muhammad Alvito. Dibuat dengan HTML, CSS, & JS.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

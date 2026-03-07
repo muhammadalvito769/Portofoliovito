@@ -1,0 +1,107 @@
+/* === RESET & BASE === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Inter', sans-serif; 
+    background: #fdfdfd; 
+    color: #333; 
+    overflow: hidden; /* Penting untuk sistem SPA */
+    transition: background 0.3s;
+}
+body.dark { background: #121212; color: #eee; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 25px; }
+
+/* === NAVBAR === */
+.navbar { 
+    position: fixed; top: 0; width: 100%; padding: 20px 0; 
+    z-index: 1000; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);
+    transition: 0.3s; border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+body.dark .navbar { background: rgba(18,18,18,0.8); border-bottom: 1px solid rgba(255,255,255,0.1); }
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 800; color: oklch(55.585% 0.2142 269.03); text-decoration: none; font-size: 1.4rem; }
+.nav-menu { display: flex; list-style: none; gap: 2rem; align-items: center; }
+.nav-link { text-decoration: none; color: inherit; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+.nav-link.active { color: #4361ee; }
+
+/* === THEME BUTTON === */
+.theme-btn { border: none; background: #4361ee; color: white; padding: 6px 15px; border-radius: 20px; cursor: pointer; }
+.theme-btn .moon, body.dark .theme-btn .sun { display: none; }
+body.dark .theme-btn .moon { display: inline; }
+
+/* === SPA SYSTEM === */
+.page-wrapper { position: relative; width: 100%; height: 100vh; }
+.page-section { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100vh; 
+    padding-top: 100px; overflow-y: auto; opacity: 0; visibility: hidden;
+    transform: translateX(50px); transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.page-section.active { opacity: 1; visibility: visible; transform: translateX(0); z-index: 10; }
+.page-section.prev { transform: translateX(-50px); opacity: 0; }
+
+/* === HERO === */
+.hero { min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.highlight { color: #4361ee; }
+.btn-primary { 
+    display: inline-block; background: #4361ee; color: white; padding: 12px 30px; 
+    text-decoration: none; border-radius: 8px; margin-top: 25px; transition: 0.3s;
+}
+
+/* === ABOUT & SKILLS === */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-top: 30px; }
+.image-wrapper img { width: 100%; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+.skill-bar { background: #eee; height: 10px; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+.skill-progress { background: #4361ee; height: 100%; width: 0; transition: 1.5s ease-in-out; }
+/* Pengaturan Font di Bagian About */
+.about-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Membuat teks menjadi tebal dan bagus */
+.font-bold {
+    font-weight: 800; /* Ketebalan ekstra */
+    letter-spacing: 0.5px; /* Memberi sedikit jarak antar huruf agar elegan */
+    text-transform: uppercase; /* Opsional: membuat teks skill menjadi huruf kapital semua */
+    font-size: 0.9rem;
+    color: inherit;
+}
+
+/* Mempercantik label skill */
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.skill-label span {
+    font-weight: 600; /* Angka persentase sedikit lebih tipis dari judul agar kontras */
+    color: #4361ee; /* Memberi warna pada angka persentase */
+}
+
+/* Pastikan body sudah menggunakan font Inter agar Bold-nya terlihat bagus */
+body {
+    font-family: 'Inter', sans-serif;
+}
+/* === CONTACT === */
+.contact-form { display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin: 30px auto; }
+.contact-form input, .contact-form textarea { padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: transparent; color: inherit; }
+
+/* === RESPONSIVE (MOBILE) === */
+@media (max-width: 768px) {
+    .nav-menu { 
+        position: fixed; top: 0; right: -100%; width: 250px; height: 100vh; 
+        background: white; flex-direction: column; padding-top: 80px; transition: 0.4s;
+    }
+    body.dark .nav-menu { background: #1a1a1a; }
+    .nav-menu.active { right: 0; box-shadow: -10px 0 30px rgba(0,0,0,0.1); }
+    .hamburger { display: block; cursor: pointer; }
+    .bar { display: block; width: 25px; height: 3px; background: #333; margin: 5px; transition: 0.3s; }
+    body.dark .bar { background: white; }
+    .about-grid { grid-template-columns: 1fr; text-align: center; }
+    .page-section { padding-top: 80px; }
+}
+
+/* === ANIMATIONS === */
+.fade-up { opacity: 0; transform: translateY(30px); transition: 0.8s; }
+.appear { opacity: 1; transform: translateY(0); }
